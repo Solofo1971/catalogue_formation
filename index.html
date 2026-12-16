@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catalogue de vidéos et supports de formation en bibliothéconomie.">
+  <title>Vidéos et supports de formation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Ressources pédagogiques</p>
+      <h1>Vidéos et autres supports de formation</h1>
+      <p class="intro">Un catalogue organisé par thèmes pour retrouver facilement les ressources.</p>
+      <div class="toolbar">
+        <label class="search-wrap" for="searchInput"><span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Rechercher un thème ou un support…" autocomplete="off">
+        </label>
+        <button id="expandAll" class="btn btn-light" type="button">Tout développer</button>
+        <button id="collapseAll" class="btn btn-light" type="button">Tout réduire</button>
+      </div>
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+    </div>
+  </header>
+  <main class="container">
+    <section id="catalogue" class="catalogue" aria-label="Catalogue des formations"></section>
+    <p class="note">Les intitulés et extensions de fichiers sont repris du document Word fourni. Les ressources ne sont pas liées à des fichiers vidéo : seuls les titres sont répertoriés.</p>
+  </main>
+  <footer>Catalogue de formation · Consultation locale</footer>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
