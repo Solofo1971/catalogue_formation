@@ -1,141 +1,82 @@
-const catalogue = document.getElementById('catalogue');
-const searchInput = document.getElementById('searchInput');
-const resultCount = document.getElementById('resultCount');
+// Les données ci-dessous proviennent du document Word fourni.
+const sections = [{"title": "Bibliothécaire", "items": [{"title": "Devenir bibliothécaire (mp4)", "url": "https://drive.google.com/file/d/1aEo4qis734f4q938DPOU5-BIKZT5P4Ex/view?usp=drive_link"}, {"title": "Préparation test bibliothécaire (mp4)", "url": "https://drive.google.com/file/d/1uXRXL--7PaSZmsVNCGX3MIjLtvhPu84k/view?usp=drive_link"}, {"title": "Gestion bibliothèque (m4)", "url": "https://drive.google.com/file/d/158gcCz_9MA5M8uBGOmlJ_nuqtRslzdyI/view?usp=drive_link"}], "groups": []}, {"title": "Initiation et formation en catalogage", "items": [{"title": "Savoir lire une référence bibliographique. (mp4)", "url": "https://drive.google.com/file/d/1mUMIrk8XvY-Ix8GTrb3BbKS1wPhnefzn/view?usp=drive_link"}, {"title": "Création d'une nouvelle notice avec le SIGB libre PMB. (mp4)", "url": "https://drive.google.com/file/d/1bWVANEsNn5BrkzDTDSq1Cum5K-YjqW9Q/view?usp=drive_link"}, {"title": "Catalogage ISBD UNIMARC_Apports théorique_maj_2025 (pdf)", "url": "https://drive.google.com/file/d/1reI_TrzcUZolFPKV7-no3E2NFx0nIJG0/view?usp=drive_link"}, {"title": "Les 3 grands types de notices dans Alma (la notice bibliographique – notice de fonds – notice d'exemplaire). (mp4)", "url": "https://drive.google.com/file/d/1kdcGoHy6UOe3eRx_Ty_SxY4hx4gzL_b1/view?usp=drive_link"}], "groups": []}, {"title": "Abbyy", "items": [{"title": "Abbyy Finereader 16 Quick 20 Min Tutorial. (mp4)", "url": "https://drive.google.com/file/d/15V1pqC89w1BhRRO2sCMAYWFXwhzPYzSH/view?usp=drive_link"}], "groups": []}, {"title": "ISBN", "items": [{"title": "ISBN Explication. (mp4)", "url": "https://drive.google.com/file/d/13zzdCFJIRtrNGNC93Ld_h724uw7Byj6s/view?usp=drive_link"}, {"title": "ISBN - Le guide complet. (mp4)", "url": "https://drive.google.com/file/d/1RrDl1fme7m1B7Aa2snRJP9C76q3sEb1y/view?usp=drive_link"}], "groups": []}, {"title": "Dewey", "items": [{"title": "Classification décimale de Dewey. (mp4)", "url": "https://drive.google.com/file/d/11zHD1xCdA3nMQw8djUQ-dR1CGeV7TKyK/view?usp=drive_link"}, {"title": "6 Exemples de classement et de nommage de documents. (mp4)", "url": "https://drive.google.com/file/d/1yc530yBmWxQP9w-hJxU9UegPis5Ju1Pz/view?usp=drive_link"}, {"title": "Pourquoi et comment classer des documents. (mp4)", "url": "https://drive.google.com/file/d/1iPPb1qDxpoIxgLpzyaSnW6nI6s1GzPFD/view?usp=drive_link"}], "groups": []}, {"title": "Webinaire", "items": [{"title": "Webinaire_définition_explication. (mp4)", "url": "https://drive.google.com/file/d/1Tsn9R4qNC8L57uQz8HJu4wdx8xm-8HK5/view?usp=drive_link"}, {"title": "Comment mettre en place un webinaire. (mp4)", "url": "https://drive.google.com/file/d/1xUnwmMT6NX34hjIzZKM5WO25BtjlVeAO/view?usp=drive_link"}, {"title": "Webinaire_Formation complète. (mp4)", "url": "https://drive.google.com/file/d/131ibwjHhQPYMVr-vQh-2oES0OX-Z-XwJ/view?usp=drive_link"}], "groups": []}, {"title": "Recollement", "items": [{"title": "Mission archives EP02 Récolement des Archives. (mp4)", "url": "https://drive.google.com/file/d/1-tUELw8JCsGBZCcw1_5nlTjpxwBCWpaJ/view?usp=drive_link"}, {"title": "La minute Archives - Épisode 3. Le récolement post-électoral. (mp4)", "url": "https://drive.google.com/file/d/1Rrd1NQCEQeEfdRrEYx6gMS1ib2bSYar3/view?usp=drive_link"}, {"title": "Récoler_les_archives. (mp4)", "url": "https://drive.google.com/file/d/1ib6X-onxyE7Iyda1GZDqkng-4-skEwxO/view?usp=drive_link"}, {"title": "Podcast _ le récolement des archives avant les élections. (mp4)", "url": "https://drive.google.com/file/d/1NQ1RW_oux3r8om0FYWzzzuLZLO0RmSyY/view?usp=drive_link"}, {"title": "Recollement archives 2014. (mp4)", "url": "https://drive.google.com/file/d/1YWCXMZ1BrsuDQEW3AxYOr761fSHOZVt9/view?usp=drive_link"}, {"title": "Recollement. (mp4)", "url": "https://drive.google.com/file/d/1sAzSrooRfmLqvZ-JO4T34Ir2MfrTA2dq/view?usp=drive_link"}, {"title": "Le recollement des supports cotés et des périodiques. (mp4)", "url": "https://drive.google.com/file/d/1kzSKU7YLQoQ6O1XOtr1pIzFeoStHiRsa/view?usp=drive_link"}, {"title": "Recollement Traitement en 5 etapes. (mp4)", "url": "https://drive.google.com/file/d/1UrKmPYlbqrJe59CULobDXT79Cv5clmo1/view?usp=drive_link"}], "groups": []}, {"title": "Les formats (unimarc - marc21)", "items": [{"title": "UNIMARC vs INTERMARC. (pdf)", "url": "https://drive.google.com/file/d/1nWKgmsqJxBl2noH4thI3HbwzE1_4NyYY/view?usp=drive_link"}, {"title": "Unimarc : évolutions. (mp4)", "url": "https://drive.google.com/file/d/1Q5ZU6qY0fN_CwRX-yyaH8xYQdtoDrLbf/view?usp=drive_link"}, {"title": "Unimarc : métadonnées en bibliothèque. (mp4)", "url": "https://drive.google.com/file/d/1CWSsOuoU42J856QEEd1MthjAe0bjUxuA/view?usp=drive_link"}, {"title": "Unimarc_ Ajouter/Supprimer/Modifier un champ. (mp4)", "url": "https://drive.google.com/file/d/18P_O0wjS-SGlX91kWJDoyLh15jgNxEZ8/view?usp=drive_link"}], "groups": []}, {"title": "SIGB", "items": [], "groups": [{"title": "Koha", "items": [{"title": "Formation catalogage - Koha. (mp4)", "url": "https://drive.google.com/file/d/19t61wnW8SDRBSJbUabOIod9MfPWJxoTW/view?usp=drive_link"}, {"title": "Formation Koha : Fondamentaux du catalogage et interface. (mp4)", "url": "https://drive.google.com/file/d/1R8DtAO9QmBlEYY2O9Uk1e2um1mUk_YRd/view?usp=drive_link"}, {"title": "Koha - présentation complète. (mp4)", "url": "https://drive.google.com/file/d/1kJTRP6MVxbN5YtKjnFFGaoogMQVB8MHu/view?usp=drive_link"}, {"title": "KOHA Quelques partenaires. (docx)", "url": "https://docs.google.com/document/d/1wSXSJPdqvB13GY68GJV0kymIFWdsmfpo/edit?usp=drive_link&ouid=116906473921838685444&rtpof=true&sd=true"}]}, {"title": "PMB", "items": [{"title": "PMB 7.3 - Laissez vos usagers modifier leurs données personnelles. (mp4)", "url": "https://drive.google.com/file/d/1vYH_ctODp-5AZAthGT0XSzjZwPyUE-mJ/view?usp=drive_link"}, {"title": "PMB – Logiciel de bibliothèque libre qui facilite la gestion. (mp4)", "url": "https://drive.google.com/file/d/10gxhH3Xt8H3MrWUs9O_2J34CGfSfF6T8/view?usp=drive_link"}, {"title": "PMB 7.3 - Personnalisez le formulaire d'inscription. (mp4)", "url": "https://drive.google.com/file/d/1nWI9crSzo4JSkbUZWgVxMGQQ2mDH6UTW/view?usp=drive_link"}, {"title": "PMB 7.3 - Les nouvelles actions depuis les résultats de recherche. (mp4)", "url": "https://drive.google.com/file/d/1D0-xHD_4XLipukLmhaMwynot3__qykKU/view?usp=drive_link"}, {"title": "Nouveautés 4.2 - Les enrichissements. (mp4)", "url": "https://drive.google.com/file/d/1lBo321IX7jEZcK8EUf9Yn7DfXzwJeiHb/view?usp=drive_link"}, {"title": "Nouveautés 4.2 - Le géoréférencement. (mp4)", "url": "https://drive.google.com/file/d/1iD4fj-Vyj6k_ORAw_n5EV1eXwCo6YP2O/view?usp=drive_link"}, {"title": "Nouveautés 4.2 - Le module de veille _ Watch&Share. (mp4)", "url": "https://drive.google.com/file/d/110RFZUR1h4IhiVZJuff7lMt1aDdu-5zF/view?usp=drive_link"}, {"title": "Nouveautés 4.2 - L' automate de prêt _ Bibloto. (mp4)", "url": "https://drive.google.com/file/d/1SNw_4eYhgUZ_-JzbGnqdsXCVnOecKYp5/view?usp=drive_link"}, {"title": "Nouveautés 4.2 - Les nouveaux affichages. (mp4)", "url": "https://drive.google.com/file/d/1-od53nZhuiI7R1L2cOJCYLzAzPFOICVt/view?usp=drive_link"}, {"title": "Tuto : Automatiser la gestion des durées de quarantaine avec PMB. (mp4)", "url": "https://drive.google.com/file/d/19EYLBW8mg7wn8xoKBl67HGEolRlNig5x/view?usp=drive_link"}, {"title": "Tuto : Installer un certificat dans Firefox. (mp4)", "url": "https://drive.google.com/file/d/1QL_JjfQr09sgAogvFRyUkSwJXbV6G113/view?usp=drive_link"}, {"title": "Tuto : Paramétrer le calendrier dans PMB. (mp4)", "url": "https://drive.google.com/file/d/1VgUSaivQQErv4eFu4CVQwvQcid8Ms3-g/view?usp=drive_link"}, {"title": "Tuto : Présenter les templates d'un e-mail. (mp4)", "url": "https://drive.google.com/file/d/1b66VwqF2eeb3xCwqNXwexMRQ1mG9JO5q/view?usp=drive_link"}, {"title": "Tuto : Partager un résultat de recherche. (mp4)", "url": "https://drive.google.com/file/d/1hvoROT1tQbnkvsaRRJTAj-j4-2mpb0LF/view?usp=drive_link"}, {"title": "Tuto : Retrouver des notices sans exemplaires. (mp4)", "url": "https://drive.google.com/file/d/1UcR60JUrytjeicymayVvF23WlW_kDWtl/view?usp=drive_link"}, {"title": "Tuto : Dédoublonner et harmoniser le nom des auteurs. (mp4)", "url": "https://drive.google.com/file/d/1jkJK-Iz1ENgNp3QEuvDHSF1R-1nBsYyX/view?usp=drive_link"}, {"title": "Tuto : Les listes personnalisées dans PMB. (mp4)", "url": "https://drive.google.com/file/d/1FH_REGesPcj1XixwJoDu0qBRxnvTPB1T/view?usp=drive_link"}, {"title": "Tuto : Personnaliser les grilles de saisie. (mp4)", "url": "https://drive.google.com/file/d/1OrCdF8BEul6Mdqwt6EvW8p14_4qrCs9U/view?usp=drive_link"}, {"title": "Tuto : Installer un système de chat dans le portail PMB. (mp4)", "url": "https://drive.google.com/file/d/1Og_MeNsNM9IjSfsYgkPLJW7SP6n8agx7/view?usp=drive_link"}, {"title": "Tuto : Faire ses relances avec PMB. (mp4)", "url": "https://drive.google.com/file/d/1w0zpPix0_4xwTSDeULUgeyJO976JJYBT/view?usp=drive_link"}, {"title": "Tuto : Les facettes dans PMB. (mp4)", "url": "https://drive.google.com/file/d/1es2VMzzaJKoCsFzb_X2oJuX8I7jHD_Ju/view?usp=drive_link"}, {"title": "Tuto : Envoyer un mail de courtoisie. (mp4)", "url": "https://drive.google.com/file/d/11dkPBDN7IJSVeSXFpQhnpyRJ26GPFT_q/view?usp=drive_link"}, {"title": "Tuto : Le module fiches dans PMB. (mp4)", "url": "https://drive.google.com/file/d/1wO4MwU75llIZBGaTpN5MV6dhvDkyPCOT/view?usp=drive_link"}, {"title": "Tuto : Recherche avancée en circulation. (mp4)", "url": "https://drive.google.com/file/d/1x3YgB6LnD8uUglanOKWNlhai6fR3j38e/view?usp=drive_link"}]}, {"title": "WINISIS", "items": [{"title": "Création de la base. (mp4)", "url": "https://drive.google.com/file/d/1-KMcyS6A3hkENIQHFm7xCnoxJI9_TIwW/view?usp=drive_link"}, {"title": "Alimentation de la base. (mp4)", "url": "https://drive.google.com/file/d/1xmUBEFwhGpoza5SSzkl2XK2UJOFNkMQo/view?usp=drive_link"}, {"title": "Création du dictionnaire et recherche. (mp4)", "url": "https://drive.google.com/file/d/1tCSEDOsIvPNou7X7UPDkAqT5ucQeW0rs/view?usp=drive_link"}, {"title": "Aide, valeur par défaut, format. (mp4)", "url": "https://drive.google.com/file/d/1DqvwnKNe96yFaTbepi6TGwxeuvbqY2AZ/view?usp=drive_link"}, {"title": "Création d'une PICK-LIST. (mp4)", "url": "https://drive.google.com/file/d/1ryPp-sG3wyCn-4b3isAXKOYgz96oX2MR/view?usp=drive_link"}, {"title": "Impression des enregistrements, et modification dans word. (mp4)", "url": "https://drive.google.com/file/d/1d3KozQWLCR8-aAOPoFkSNPwq3a43yW8z/view?usp=drive_link"}]}, {"title": "Worldshare", "items": [{"title": "WorldShare_Création notice Marc21. (mp4)", "url": "https://drive.google.com/file/d/1gRiyjmph8BH7T7PvU5qiy_Q_206E4hNe/view?usp=drive_link"}]}]}, {"title": "OMEKA : bibliothèque numérique.", "items": [{"title": "Présentation Omeka. (pdf)", "url": "https://drive.google.com/file/d/1GqXqxadOgN_h54iB9H6SW0QwRUE4dWCn/view?usp=drive_link"}, {"title": "Initiation à Omeka. (mp4)", "url": "https://drive.google.com/file/d/1AT6M1pKelwE4o6fZHE9eDi-eYh_67QtA/view?usp=drive_link"}], "groups": []}, {"title": "Catalogues", "items": [], "groups": [{"title": "Sudoc", "items": [{"title": "Abes-Sudoc_personnaliser interface. (mp4)", "url": "https://drive.google.com/file/d/1IlvWl6spzxZDEnCq2CY3yWU7A5-v_3Z2/view?usp=drive_link"}, {"title": "Télécharger des notices. (mp4)", "url": "https://drive.google.com/file/d/1l5oyIYkSp7h3uLRAfdB9NpwdsGVQsmfB/view?usp=drive_link"}, {"title": "Comment_creer un exemplaire. (mp4)", "url": "https://drive.google.com/file/d/1nyENyLZ9GY9ho1cL6c7zLFfGgsoifVhF/view?usp=drive_link"}, {"title": "Comment_modifier un exemplaire. (mp4)", "url": "https://drive.google.com/file/d/1cdlqNMI35tYOylcI81TldPL1zLIrtVTm/view?usp=drive_link"}, {"title": "Faire les liens entre notices. (mp4)", "url": "https://drive.google.com/file/d/19xfHRP_WF2EFQ9rOl7wh2SbSl26g4HWI/view?usp=drive_link"}, {"title": "Comment repérer un doublon. (mp4)", "url": "https://drive.google.com/file/d/14k8KBpk--o30DpiWYTZU0O9UYPTWGr3c/view?usp=drive_link"}, {"title": "Déboulonnage ressources continues. (mp4)", "url": "https://drive.google.com/file/d/18ciyp1EdCiWID0WIKn7iqUCwPKoC_oOF/view?usp=drive_link"}]}, {"title": "BnF Gallica", "items": [{"title": "Marque blanche. (mp4)", "url": "https://drive.google.com/file/d/16ZbUytA-o5s0NRFQgkaHWQ5GQF6s0D_s/view?usp=drive_link"}, {"title": "Recherche complexe : exemple titanic. (mp4)", "url": "https://drive.google.com/file/d/11kexR7KKqCCbnUTsolf2_W7axIx40gHO/view?usp=drive_link"}, {"title": "Créer rapport recherche. (mp4)", "url": "https://drive.google.com/file/d/1zSTHzMtgPFNlQVOOy_s5z3RvGHJV0C2T/view?usp=drive_link"}, {"title": "Créer son corpus tutoriel. (mp4)", "url": "https://drive.google.com/file/d/1INuiXadVjyNnE8O_FPnbLrQu75aglbzU/view?usp=drive_link"}, {"title": "Recherche simple exemple trois mousquetaires. (mp4)", "url": "https://drive.google.com/file/d/1k7iW0BliyV6G4JytCujDExZ0e9RvVfRz/view?usp=drive_link"}]}, {"title": "Worldcat", "items": [{"title": "Explication. (mp4)", "url": "https://drive.google.com/file/d/1o94L5o3bhmL2zYd2dvsm9DqcOqBKd__7/view?usp=drive_link"}, {"title": "Mise à jour. (mp4)", "url": "https://drive.google.com/file/d/15Lbyezvw80dCT4X8e9K2Hv3DwBU4noLv/view?usp=drive_link"}]}]}, {"title": "Les IA", "items": [], "groups": [{"title": "ChatGpt", "items": [{"title": "Le guide complet pour débuter en 15 minutes. (mp4)", "url": "https://drive.google.com/file/d/1W51zInDxSOdVYpdPA0HwVe6V6ouAkGZG/view?usp=drive_link"}, {"title": "Formation complète. (mp4)", "url": "https://drive.google.com/file/d/1uJUBDasAxYVm4D1_cbiglUSaLtyu4BpC/view?usp=drive_link"}]}, {"title": "Gemini", "items": [{"title": "Le Guide Ultime : Tutoriel pour débutants. (mp4)", "url": "https://drive.google.com/file/d/1aSioVgw8KCc8fhY0y-RqwMpIcOQNQbPk/view?usp=drive_link"}, {"title": "Maîtrisez Gemini - La formation complète. (mp4)", "url": "https://drive.google.com/file/d/1XIwuC0Kpct91AdFvWCD9hEVNUslV7RLr/view?usp=drive_link"}]}, {"title": "Claude", "items": [{"title": "Formation Ultime : tutoriel Complet pour débutants . (mp4)", "url": "https://drive.google.com/file/d/1WgL_xINA5qNkvEX2lbRnifnb9nPIbNmw/view?usp=drive_link"}, {"title": "Claude de A à Z _ Le cours complet. (mp4)", "url": "https://drive.google.com/file/d/1gz6To5TuPtKd_BXak_C2c8vcLS8zNpbl/view?usp=drive_link"}]}, {"title": "Mistral", "items": [{"title": "Pour débutants. (mp4)", "url": "https://drive.google.com/file/d/1JYH-dPmt4W9qIVH3-2uUFh2zu0a9NdN0/view?usp=drive_link"}, {"title": "Utiliser Mistral IA, l'IA la plus rapide au monde !. (mp4)", "url": "https://drive.google.com/file/d/1xZi44Xb30i3mTz3nz1_djl2oS_1lYOUl/view?usp=drive_link"}]}, {"title": "Perplexity", "items": [{"title": "Perplexity pour débutants. (mp4)", "url": "https://drive.google.com/file/d/1nC8nEJkGSNmEvrXYACzQjpVP0jV4s7jH/view?usp=drive_link"}, {"title": "10 - Maîtrise Perplexity IA en 20 mn. (mp4)", "url": "https://drive.google.com/file/d/1bL9gH8Py_UPIPdoBNJfwlqnbx0_CszAP/view?usp=drive_link"}]}, {"title": "DeepSeek", "items": [{"title": "Installation et Premiers Pas – Guide Complet. (mp4)", "url": "https://drive.google.com/file/d/1BWQA0HVsE90Bx_0q0tmVkmvVgVledaV4/view?usp=drive_link"}, {"title": "Le Guide Ultime Pour Débutants en 7 Minutes. (mp4)", "url": "https://drive.google.com/file/d/1-HpVSyeH9zdZmwzLSPP0R7NhxLc05ukk/view?usp=drive_link"}]}]}, {"title": "XML EAD", "items": [{"title": "Notion Xml Ead", "url": "https://drive.google.com/file/d/1NW7Gb5kRUlLK1vxCnhK7haW6JADes7tl/view?usp=drive_link"}], "groups": []}, {"title": "DTD", "items": [{"title": "DTD (Document Type Definition) Part-1 _ XML Tutorial _ Mr. Satish B. (mp4)", "url": "https://drive.google.com/file/d/1q0GqJXl7493Ox6kBg4R1ulHdOHkeyOBU/view?usp=drive_link"}, {"title": "Pourquoi et comment classer des documents. (mp4)", "url": "https://drive.google.com/file/d/16SxvsYFIr7Z40oWAv4i0l1knG_9jXv76/view?usp=drive_link"}], "groups": []}];
 
-function fileLabel(text) {
-  const match = text.match(/\.(mp4|pdf|docx|m4)$/i);
-  return match ? match[0].toUpperCase().replace('.','') : '';
+const catalogue = document.getElementById("catalogue");
+const searchInput = document.getElementById("searchInput");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+
+function resourceCount(section) {
+  return section.items.length + section.groups.reduce((n, group) => n + group.items.length, 0);
 }
-function createResource(text) {
-  const li = document.createElement('li');
-  li.className = 'resource';
-  li.dataset.search = text.toLocaleLowerCase('fr');
-  const title = document.createElement('span');
-  title.textContent = text;
-  li.append(title);
-  const type = fileLabel(text);
-  if (type) {
-    const badge = document.createElement('span');
-    badge.className = 'file-type';
-    badge.textContent = type;
-    li.append(badge);
-  }
-  return li;
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
 }
-function createGroup(group, nested = false) {
-  const wrapper = document.createElement(nested ? 'div' : 'article');
-  wrapper.className = nested ? 'subgroup' : 'category';
-  wrapper.dataset.search = group.name.toLocaleLowerCase('fr');
-
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = nested ? 'sub-toggle' : 'category-toggle';
-  button.setAttribute('aria-expanded', 'false');
-
-  const name = document.createElement('span');
-  name.textContent = group.name;
-  button.append(name);
-
-  const children = document.createElement(nested ? 'ul' : 'div');
-  children.className = nested ? 'resource-list' : 'category-content';
-  if (nested) children.hidden = true;
-
-  if (group.items) {
-    group.items.forEach(item => children.append(createResource(item)));
-    const count = document.createElement('span');
-    count.className = 'count';
-    count.textContent = group.items.length;
-    button.append(count);
+function resourceMarkup(item) {
+  const title = escapeHtml(item.title);
+  const ext = (item.title.match(/\.(mp4|pdf|docx?|pptx?|xlsx?)\b/i) || [])[1];
+  const label = ext ? `<span class="file-type">(${ext.toUpperCase()})</span>` : "";
+  if (item.url) {
+    return `<li><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${title}</a> ${label}</li>`;
   }
-  if (group.groups) {
-    group.groups.forEach(sub => children.append(createGroup(sub, true)));
-    const total = group.groups.reduce((sum, sub) => sum + (sub.items?.length || 0), 0);
-    const count = document.createElement('span');
-    count.className = 'count';
-    count.textContent = total;
-    button.append(count);
-  }
-
-  const chevron = document.createElement('span');
-  chevron.className = 'chevron';
-  chevron.setAttribute('aria-hidden', 'true');
-  chevron.textContent = '›';
-  button.append(chevron);
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    children.hidden = open;
-  });
-
-  wrapper.append(button, children);
-  return wrapper;
+  return `<li>${title} ${label}</li>`;
 }
-formationData.forEach(group => catalogue.append(createGroup(group)));
-
-function updateSearch() {
-  const query = searchInput.value.trim().toLocaleLowerCase('fr');
-  let visibleResources = 0;
-  let visibleCategories = 0;
-
-  catalogue.querySelectorAll('.category').forEach(category => {
-    let categoryHasMatch = false;
-    category.querySelectorAll('.subgroup').forEach(subgroup => {
-      let subHasMatch = false;
-      subgroup.querySelectorAll('.resource').forEach(resource => {
-        const match = !query || resource.dataset.search.includes(query) ||
-          subgroup.dataset.search.includes(query) ||
-          category.dataset.search.includes(query);
-        resource.hidden = !match;
-        if (match) { subHasMatch = true; visibleResources++; }
-      });
-      const groupMatch = !query || subgroup.dataset.search.includes(query) || category.dataset.search.includes(query);
-      subgroup.hidden = !(subHasMatch || (query && groupMatch));
-      if (query && (subHasMatch || groupMatch)) {
-        const btn = subgroup.querySelector(':scope > button');
-        const list = subgroup.querySelector(':scope > ul');
-        btn.setAttribute('aria-expanded','true');
-        list.hidden = false;
-      }
-      if (subHasMatch) categoryHasMatch = true;
+function sectionMarkup(section, index) {
+  const directItems = section.items.map(resourceMarkup).join("");
+  const groups = section.groups.map((group, groupIndex) => `
+    <details class="subgroup" ${groupIndex === 0 ? "open" : ""}>
+      <summary>${escapeHtml(group.title)} <span class="file-type">(${group.items.length})</span></summary>
+      <ul class="resource-list">${group.items.map(resourceMarkup).join("")}</ul>
+    </details>`).join("");
+  const count = resourceCount(section);
+  return `
+    <article class="card is-open" data-search="${escapeHtml((section.title + " " + JSON.stringify(section)).toLocaleLowerCase("fr"))}">
+      <button class="card-head" type="button" aria-expanded="true" aria-controls="panel-${index}">
+        <span class="card-title">${escapeHtml(section.title)}</span>
+        <span class="card-meta"><span class="pill">${count}</span><span class="chevron">›</span></span>
+      </button>
+      <div class="card-body" id="panel-${index}">
+        ${directItems ? `<ul class="resource-list">${directItems}</ul>` : ""}
+        ${groups}
+      </div>
+    </article>`;
+}
+function render(list = sections) {
+  catalogue.innerHTML = list.map((section, i) => sectionMarkup(section, i)).join("");
+  catalogue.querySelectorAll(".card-head").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".card");
+      const body = card.querySelector(".card-body");
+      const open = body.hidden;
+      body.hidden = !open;
+      card.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
     });
-
-    category.querySelectorAll(':scope > .category-content > .resource').forEach(resource => {
-      const match = !query || resource.dataset.search.includes(query) || category.dataset.search.includes(query);
-      resource.hidden = !match;
-      if (match) { categoryHasMatch = true; visibleResources++; }
-    });
-    const categoryMatch = !query || category.dataset.search.includes(query);
-    category.hidden = !(categoryHasMatch || categoryMatch);
-    if (!category.hidden) visibleCategories++;
-    if (query && !category.hidden) {
-      const btn = category.querySelector(':scope > button');
-      const content = category.querySelector(':scope > .category-content');
-      btn.setAttribute('aria-expanded','true');
-      content.hidden = false;
-    }
   });
-
-  const empty = catalogue.querySelector('.empty');
-  if (empty) empty.remove();
-  if (query && visibleCategories === 0) {
-    const message = document.createElement('div');
-    message.className = 'empty';
-    message.textContent = 'Aucun support ne correspond à votre recherche.';
-    catalogue.append(message);
-  }
-  resultCount.textContent = query
-    ? `${visibleResources} support(s) correspondant(s) · ${visibleCategories} rubrique(s)`
-    : `${formationData.length} rubriques à parcourir`;
+  emptyState.hidden = list.length !== 0;
+  const resources = list.reduce((n, section) => n + resourceCount(section), 0);
+  resultCount.textContent = `${list.length} rubrique${list.length > 1 ? "s" : ""} · ${resources} ressource${resources > 1 ? "s" : ""}`;
 }
-searchInput.addEventListener('input', updateSearch);
-
 function setAll(open) {
-  catalogue.querySelectorAll('.category-toggle,.sub-toggle').forEach(button => {
-    button.setAttribute('aria-expanded', String(open));
-    const panel = button.nextElementSibling;
-    if (panel) panel.hidden = !open;
+  catalogue.querySelectorAll(".card").forEach(card => {
+    const body = card.querySelector(".card-body");
+    const button = card.querySelector(".card-head");
+    body.hidden = !open;
+    card.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    card.querySelectorAll(".subgroup").forEach(group => group.open = open);
   });
 }
-document.getElementById('expandAll').addEventListener('click', () => setAll(true));
-document.getElementById('collapseAll').addEventListener('click', () => setAll(false));
-updateSearch();
+document.getElementById("expandAll").addEventListener("click", () => setAll(true));
+document.getElementById("collapseAll").addEventListener("click", () => setAll(false));
+searchInput.addEventListener("input", () => {
+  const term = searchInput.value.trim().toLocaleLowerCase("fr");
+  const filtered = sections.filter(section =>
+    (section.title + " " + JSON.stringify(section)).toLocaleLowerCase("fr").includes(term)
+  );
+  render(filtered);
+  if (term) setAll(true);
+});
+render();
